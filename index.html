@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drinks Menu</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #121212;
+      color: #fff8dc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Pulsing subtle golden background */
+    body::before {
+      content:"";
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: radial-gradient(circle at 50% 50%, rgba(212,175,55,0.1) 0%, rgba(212,175,55,0.02) 70%);
+      z-index:-2;
+      animation: pulse 6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity:0.1; }
+      50% { transform: scale(1.05); opacity:0.15; }
+      100% { transform: scale(1); opacity:0.1; }
+    }
+
+    /* Overlay */
+    #overlay {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: radial-gradient(rgba(18,18,18,0.95), rgba(18,18,18,0.85));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      z-index:9999;
+      cursor:pointer;
+      transition: opacity 1s ease;
+      box-shadow: inset 0 0 50px rgba(212,175,55,0.4);
+    }
+
+    #overlay.hidden { opacity:0; pointer-events:none; }
+
+    /* Elegant overlay text, italic, horizontal */
+    #overlay h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8em;
+      color: #d4af37;
+      text-shadow: 0 0 15px rgba(212,175,55,0.8);
+      padding: 0 20px;
+      font-style: italic; /* italic, elegant */
+      transform: none; /* horizontal, no rotation */
+    }
+
+    /* Particule aurii (praf de aur) */
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, #ffd700 0%, rgba(212,175,55,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 8s linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0; }
+      10% { opacity:0.4; }
+      50% { opacity:0.6; }
+      100% { transform: translateY(-10vh) translateX(20vw) scale(0.8); opacity:0; }
+    }
+
+    /* Menu sections */
+    .menu-section {
+      margin: 40px 0;
+      width: 100%;
+      max-width: 500px;
+      padding: 0 10px;
+    }
+
+    .menu-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      color: #d4af37;
+      text-align:center;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 8px rgba(212,175,55,0.6);
+    }
+
+    .menu-section ul {
+      list-style:none;
+      text-align:center;
+      font-size:1.3em;
+      line-height: 1.8em;
+      color: #fff8dc;
+    }
+
+    .menu-section li {
+      margin: 8px 0;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .menu-section li::before {
+      content: "•";
+      color: #d4af37;
+      display:inline-block;
+      width: 1em;
+      margin-right: 8px;
+      font-size: 1.2em;
+    }
+
+    .menu-section li:hover {
+      color: #ffd700;
+      text-shadow: 0 0 6px #ffd700;
+      transform: scale(1.05);
+    }
+
+    /* Footer signature */
+    footer {
+      margin-top: 60px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2em;
+      color: #d4af37;
+      text-align: center;
+      font-style: italic;
+      text-shadow: 0 0 8px rgba(212,175,55,0.7);
+    }
+
+    /* Responsive */
+    @media (max-width:480px){
+      #overlay h1{ font-size:2em; }
+      .menu-section h2{ font-size:1.5em; }
+      .menu-section ul{ font-size:1.2em; }
+      footer{ font-size:1.7em; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Overlay -->
+  <div id="overlay">
+    <h1>Drinks are on us, hangover on you</h1>
+  </div>
+
+  <!-- Particles container -->
+  <div id="particles"></div>
+
+  <!-- Menu Sections -->
+  <div class="menu-section">
+    <h2>Băuturi</h2>
+    <ul>
+      <li>Coca-Cola</li>
+      <li>Fanta Portocale</li>
+      <li>Limonadă</li>
+      <li>Cappy Piersici</li>
+      <li>Cappy Portocale</li>
+      <li>Apă plată</li>
+      <li>Apă minerală</li>
+      <li>Cafea espresso</li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <h2>Cocktail-uri cu alcool</h2>
+    <ul>
+      <li>Hugo (sirop soc, prosecco, lime, mentă, apă minerală, gheață)</li>
+      <li>Cuba Libre (rom, coca–cola, lime, gheață)</li>
+      <li>Aperol Spritz (aperol, prosecco, apă minerală, portocală, gheață)</li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <h2>Cocktail-uri non-alcoolice</h2>
+    <ul>
+      <li>Mojito (sirop de zahăr, schweppes, lime, mentă, gheață)</li>
+      <li>Wild Cherry</li>
+    </ul>
+  </div>
+
+  <!-- Footer -->
+  <footer>Mădălina și Alexandru</footer>
+
+  <!-- Script -->
+  <script>
+    const overlay = document.getElementById('overlay');
+    const particlesContainer = document.getElementById('particles');
+
+    // Fade overlay after 4s
+    setTimeout(()=>{ overlay.classList.add('hidden'); },4000);
+
+    // Fade overlay on click
+    overlay.addEventListener('click', ()=>{ overlay.classList.add('hidden'); });
+
+    // Generate golden particles
+    for(let i=0;i<40;i++){
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.width = p.style.height = `${Math.random()*6 + 4}px`;
+      p.style.left = `${Math.random()*100}vw`;
+      p.style.animationDuration = `${5 + Math.random()*5}s`;
+      p.style.animationDelay = `${Math.random()*5}s`;
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
